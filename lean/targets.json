@@ -24,6 +24,30 @@
           "value": "在任意有限维数下，非对角项的模长之和控制了完全去相干所增加的熵。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero spectrum entries contribute zero, diagonal states give both sides zero, and the empty dimension is excluded by the trace premise.",
+        "correspondence": {
+          "conclusion": "The gain in base-two von Neumann entropy under diagonal dephasing is at most the sum of the magnitudes of all off-diagonal entries.",
+          "correspondence": "The Lean matrix indices encode the chosen basis. Continuous functional calculus and trace implement the eigenvalue sum. The inequality in Lean uses the equivalent operand order C_r ≤ C_{ℓ₁}.",
+          "definitions": "The target uses a fixed basis, entrywise off-diagonal magnitudes, and the base-two spectral entropy difference between the dephased state and the input.",
+          "hypotheses": "The matrix is complex, positive semidefinite and has trace one. Every positive finite dimension and each rank allowed by the state condition is included.",
+          "reviewer": "site-review-hFV9rNJCaHWZL2Kg8w3EcPNYmZgmrgkgst4CDghElRo",
+          "scope": "This is the full finite-dimensional state comparison of Conjecture 7. The pure-state and qubit conclusions in the paper are partial results, and the trace-distance strong-monotonicity questions have their own scope.",
+          "source_statement": "ArXiv:1511.01854v2, Section III.B, PDF page 5, Conjecture 7. Section II.A, Eq. (3b), and Section III, Eq. (13) and the next paragraph, supply the definitions."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the state and both measures locally. The proof candidate imports the pinned TrureTuring module separately.",
+        "domains": "Natural n indexes square matrices over ℂ on Fin n. The trace-one premise excludes n = 0, so the effective domain is exactly the positive finite dimensions.",
+        "evidence": {
+          "audit_sha256": "d618a15e78f4960fff33cd82d8680fe1343206cc03aeffeb7c0e12e231f04168",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2224915c7cdfde1f9fc32107115fd8eaa3f382aec4eafb9de46424da0218ed2"
+        },
+        "nonvacuity": "There is a diagonal rank-one state in every positive dimension. The coherent pure qubit with four entries equal to 1/2 gives an instance in which both sides are one.",
+        "preparer": "site-publication-b2d37d778ffd9a61cafc4397df5e0028cd53a9cd",
+        "reviewer": "site-review-hFV9rNJCaHWZL2Kg8w3EcPNYmZgmrgkgst4CDghElRo",
+        "source_sha256": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a",
+        "target_digest": "15d684be0987303d058cd373d54474c5cae672fb5411b280c0222775533b4900"
+      },
       "source": {
         "authors": [
           "Swapan Rana",
@@ -36,7 +60,7 @@
         "revision": "b2d37d778ffd9a61cafc4397df5e0028cd53a9cd",
         "sha256": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15d684be0987303d058cd373d54474c5cae672fb5411b280c0222775533b4900"
     }
   }

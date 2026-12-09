@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension $n$ is any positive integer. The matrix $\\rho$ is complex, positive semidefinite and has trace one.",
+      "id": "density-matrix-domain",
+      "lean_fragment": "def ranaIsState {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the base-two von Neumann entropy by $S_2(\\rho)=-\\sum_{k=1}^n\\lambda_k\\log_2\\lambda_k$, where $\\lambda_1,\\ldots,\\lambda_n$ are the eigenvalues of $\\rho$ counted with multiplicity.",
+      "id": "base-two-entropy",
+      "lean_fragment": "noncomputable def ranaVonNeumann2 {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rank-deficient states are included, with $0\\log_2 0=0$.",
+      "id": "singular-states",
+      "lean_fragment": "cfc (fun x : ℝ => x * Real.logb 2 x) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Delta(\\rho)=\\operatorname{diag}(\\rho_{11},\\ldots,\\rho_{nn})$ for the diagonal part of a density matrix $\\rho$",
+      "id": "diagonal-dephasing",
+      "lean_fragment": "Matrix.diagonal fun i => ρ i i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two coherence measures are $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$",
+      "id": "off-diagonal-l1",
+      "lean_fragment": "∑ i, ∑ j, if i ≠ j then ‖ρ i j‖ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C_r(\\rho)=S_2(\\Delta(\\rho))-S_2(\\rho)$",
+      "id": "relative-entropy-coherence",
+      "lean_fragment": "ranaVonNeumann2 (Matrix.diagonal fun i => ρ i i) - ranaVonNeumann2 ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 7 asserts that every such state satisfies\n$$\nC_{\\ell_1}(\\rho)\\ge C_r(\\rho).\n$$",
+      "id": "conjecture-7-direction",
+      "lean_fragment": "∀ (n : ℕ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n    ranaIsState ρ → ranaRelativeEntropyCoherence ρ ≤ ranaL1Coherence ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2d37d778ffd9a61cafc4397df5e0028cd53a9cd",
+  "reading": {
+    "en": {
+      "contribution": "The target states the same inequality for every finite-dimensional complex density matrix. It specifies the diagonal map, the spectral entropy with zero contribution at a zero eigenvalue, and the entrywise off-diagonal sum.",
+      "credit": "Swapan Rana, Preeti Parashar and Maciej Lewenstein posed Conjecture 7 in Section III.B of arXiv:1511.01854v2. Their Propositions 5 and 6 prove the pure-state comparison and a dimension-dependent bound that includes the qubit case. TrureTuring supplies the full formal proof at D5.S3.Divergence.CoherenceL1RelativeEntropyBound.result, commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Complete dephasing deletes the off-diagonal entries of a density matrix. Conjecture 7 asks whether their total magnitude always bounds the resulting entropy gain in bits.",
+      "statement": "In a fixed orthonormal basis for a finite-dimensional complex Hilbert space, write $\\Delta(\\rho)=\\operatorname{diag}(\\rho_{11},\\ldots,\\rho_{nn})$ for the diagonal part of a density matrix $\\rho$. Define the base-two von Neumann entropy by $S_2(\\rho)=-\\sum_{k=1}^n\\lambda_k\\log_2\\lambda_k$, where $\\lambda_1,\\ldots,\\lambda_n$ are the eigenvalues of $\\rho$ counted with multiplicity. The two coherence measures are $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ and $C_r(\\rho)=S_2(\\Delta(\\rho))-S_2(\\rho)$.\n\nConjecture 7 asserts that every such state satisfies\n$$\nC_{\\ell_1}(\\rho)\\ge C_r(\\rho).\n$$",
+      "title": "Rana–Parashar–Lewenstein Conjecture 7 on ℓ₁ Coherence and Relative Entropy of Coherence"
+    },
+    "zh": {
+      "contribution": "形式化目标量化所有有限维复密度矩阵，明确对角映射、零特征值对熵的贡献，以及遍历有序指标对的非对角项求和。",
+      "credit": "Swapan Rana、Preeti Parashar 和 Maciej Lewenstein 在 arXiv:1511.01854v2 第 III.B 节提出猜想 7。原文命题 5 给出纯态结论，命题 6 的维数因子在量子比特情形等于一。TrureTuring 在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 D5.S3.Divergence.CoherenceL1RelativeEntropyBound.result 给出完整形式化证明。",
+      "motivation": "完全去相干会清除密度矩阵的非对角项。猜想 7 询问这些项的模长之和是否总能控制以比特计的熵增。",
+      "statement": "在有限维复希尔伯特空间中固定一组正交归一基。设 $\\rho$ 为密度矩阵，记 $\\Delta(\\rho)=\\operatorname{diag}(\\rho_{11},\\ldots,\\rho_{nn})$ 为其对角部分。以 $2$ 为底的冯诺依曼熵为 $S_2(\\rho)=-\\sum_{k=1}^n\\lambda_k\\log_2\\lambda_k$，其中 $\\lambda_1,\\ldots,\\lambda_n$ 是按重数计的 $\\rho$ 的特征值。定义 $\\ell_1$ 相干性 $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$，以及相对熵相干性 $C_r(\\rho)=S_2(\\Delta(\\rho))-S_2(\\rho)$。\n\n猜想 7 断言每个这样的量子态均满足\n$$\nC_{\\ell_1}(\\rho)\\ge C_r(\\rho).\n$$",
+      "title": "Rana–Parashar–Lewenstein 关于 ℓ₁ 相干性与相对熵相干性的猜想 7"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165630-9DA0-RanaParasharLewensteinConjecture7",
+  "review_scope": {
+    "boundary_cases": "Zero spectrum entries contribute zero, diagonal states give both sides zero, and the empty dimension is excluded by the trace premise.",
+    "correspondence": {
+      "conclusion": "The gain in base-two von Neumann entropy under diagonal dephasing is at most the sum of the magnitudes of all off-diagonal entries.",
+      "correspondence": "The Lean matrix indices encode the chosen basis. Continuous functional calculus and trace implement the eigenvalue sum. The inequality in Lean uses the equivalent operand order C_r ≤ C_{ℓ₁}.",
+      "definitions": "The target uses a fixed basis, entrywise off-diagonal magnitudes, and the base-two spectral entropy difference between the dephased state and the input.",
+      "hypotheses": "The matrix is complex, positive semidefinite and has trace one. Every positive finite dimension and each rank allowed by the state condition is included.",
+      "reviewer": "site-review-hFV9rNJCaHWZL2Kg8w3EcPNYmZgmrgkgst4CDghElRo",
+      "scope": "This is the full finite-dimensional state comparison of Conjecture 7. The pure-state and qubit conclusions in the paper are partial results, and the trace-distance strong-monotonicity questions have their own scope.",
+      "source_statement": "ArXiv:1511.01854v2, Section III.B, PDF page 5, Conjecture 7. Section II.A, Eq. (3b), and Section III, Eq. (13) and the next paragraph, supply the definitions."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines the state and both measures locally. The proof candidate imports the pinned TrureTuring module separately.",
+    "domains": "Natural n indexes square matrices over ℂ on Fin n. The trace-one premise excludes n = 0, so the effective domain is exactly the positive finite dimensions.",
+    "nonvacuity": "There is a diagonal rank-one state in every positive dimension. The coherent pure qubit with four entries equal to 1/2 gives an instance in which both sides are one.",
+    "preparer": "site-publication-b2d37d778ffd9a61cafc4397df5e0028cd53a9cd",
+    "reviewer": "site-review-hFV9rNJCaHWZL2Kg8w3EcPNYmZgmrgkgst4CDghElRo",
+    "source_sha256": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a",
+    "target_digest": "15d684be0987303d058cd373d54474c5cae672fb5411b280c0222775533b4900"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Swapan Rana",
+      "Preeti Parashar",
+      "Maciej Lewenstein"
+    ],
+    "locator": "arXiv:1511.01854v2, §III.B (Arbitrary states), p. 5, Conjecture 7. The definitions are in §II, Eq. (3b), p. 2, and §III, Eq. (13) and the paragraph following it, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Rana, Parashar and Lewenstein proved the inequality for pure states in Proposition 5. Proposition 6 gives a factor log₂(d) for arbitrary d-dimensional states, yielding the qubit case. TrureTuring proves the full finite-dimensional inequality in D5.S3.Divergence.CoherenceL1RelativeEntropyBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, including rank-deficient states.",
+    "revision": "b2d37d778ffd9a61cafc4397df5e0028cd53a9cd",
+    "sha256": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a"
+  },
+  "source_digest": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a",
+  "sources": {
+    "README.md": {
+      "sha256": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- The density matrix condition in the fixed orthonormal basis. -/\ndef ranaIsState {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- The base-two von Neumann entropy, using the function x log₂ x with value zero at zero. -/\nnoncomputable def ranaVonNeumann2 {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re\n\n/-- The relative entropy of coherence, expressed as the entropy increase under dephasing. -/\nnoncomputable def ranaRelativeEntropyCoherence {n : ℕ}\n    (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ranaVonNeumann2 (Matrix.diagonal fun i => ρ i i) - ranaVonNeumann2 ρ\n\n/-- The sum of the complex magnitudes of all off-diagonal entries. -/\nnoncomputable def ranaL1Coherence {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ∑ i, ∑ j, if i ≠ j then ‖ρ i j‖ else 0\n\n/-- Rana, Parashar and Lewenstein, Conjecture 7 in arXiv:1511.01854v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n    ranaIsState ρ → ranaRelativeEntropyCoherence ρ ≤ ranaL1Coherence ρ\n",
+    "state": "preparing",
+    "target_digest": "15d684be0987303d058cd373d54474c5cae672fb5411b280c0222775533b4900"
+  },
+  "target_id": "proposition"
+}

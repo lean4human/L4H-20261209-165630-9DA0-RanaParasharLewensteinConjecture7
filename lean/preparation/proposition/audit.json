@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension zero the trace is an empty sum equal to zero, so the premise is impossible. In dimension one the matrix [1] satisfies it.",
+      "clause": "density-matrix-domain",
+      "conclusion": "Every matrix satisfying ranaIsState enters the same relative-entropy versus off-diagonal sum comparison in the target implication.",
+      "definitions": "A fixed orthonormal basis identifies the input with a complex matrix whose row and column indices run through Fin n. Positive semidefiniteness includes Hermitian symmetry.",
+      "dependencies": "Fin n supplies the finite basis and Mathlib supplies Matrix.PosSemidef and the matrix trace used in the state predicate.",
+      "hypotheses": "Both positive semidefiniteness and trace one are required of the same matrix by ranaIsState. This allows every density matrix in the fixed basis, including mixed and rank-deficient states.",
+      "nonvacuity": "For each positive n, a matrix with one diagonal entry equal to one and all other entries zero is positive semidefinite with trace one.",
+      "quantifiers": "The final target ranges over all natural dimensions and all complex square matrices on Fin n. The state premise excludes the empty dimension, leaving exactly the positive finite dimensions of the manuscript.",
+      "scope_and_credit": "The paper uses density matrices in finite dimension, with positivity and unit trace explicit in the discussion of general matrices in Section II.A. Conjecture 7 is due to Rana, Parashar and Lewenstein.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero eigenvalue, multiplication by zero gives zero and agrees with the continuous extension of x log₂ x. At an eigenvalue of one the logarithm is zero.",
+      "clause": "base-two-entropy",
+      "conclusion": "The entropy contribution is measured in bits. The same base-two entropy appears in both terms of the difference defining relative entropy of coherence.",
+      "definitions": "On a Hermitian density matrix, real continuous functional calculus applies x times Real.logb 2 x to each eigenvalue. Taking the negative real trace gives the spectral sum in the manuscript.",
+      "dependencies": "The identification uses the finite-dimensional spectral theorem for Hermitian matrices, Mathlib continuous functional calculus, matrix trace and Real.logb.",
+      "hypotheses": "The density-matrix predicate supplies Hermitian symmetry and nonnegative eigenvalues. The diagonal dephasing also has nonnegative entries and trace one.",
+      "nonvacuity": "The spectrum of diag(1, 0) has both eigenvalues zero and one, so this definition covers a singular state. The mixed state diag(1/2, 1/2) has entropy one bit.",
+      "quantifiers": "The entropy is evaluated at the universally quantified density matrix and at its diagonal dephasing. The spectrum in each trace is counted with multiplicity.",
+      "scope_and_credit": "The paragraph after Eq. (13) in Section III gives the base-two trace formula. The manuscript writes the same entropy as its eigenvalue sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues can occur in the state and in its diagonal part. In either entropy trace they contribute zero.",
+      "clause": "singular-states",
+      "conclusion": "The entropy difference and the stated inequality apply to rank-deficient density matrices with the same coefficient one as for full-rank states.",
+      "definitions": "The function passed to continuous functional calculus has value zero at zero. Its nonnegative-domain expression agrees with the usual continuous extension of x log₂ x.",
+      "dependencies": "The entropy term is evaluated by Mathlib continuous functional calculus on finite Hermitian matrices, where the trace sums the spectral contributions.",
+      "hypotheses": "Positive semidefiniteness and unit trace allow the spectrum to contain zero. The state predicate has no invertibility, strict positivity or rank requirement.",
+      "nonvacuity": "The two-dimensional diagonal matrix with entries one and zero is a singular density matrix and has finite entropy under the frozen definition.",
+      "quantifiers": "The universal quantifier includes every eligible finite-dimensional matrix, with no lower bound on its eigenvalues beyond nonnegativity.",
+      "scope_and_credit": "Conjecture 7 on page 5 quantifies over all states. The zero-eigenvalue convention is the continuous reading of the base-two entropy on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one dephasing fixes every state. It also fixes any higher-dimensional diagonal density matrix, including one having zero diagonal entries.",
+      "clause": "diagonal-dephasing",
+      "conclusion": "The diagonal dephasing is the matrix to which the first entropy term is applied, preserving the order of subtraction stated in the manuscript.",
+      "definitions": "Matrix.diagonal builds a square matrix with entries ρ i i on the diagonal and zeros everywhere else. This is the dephasing map in the chosen basis.",
+      "dependencies": "The Lean fragment uses Mathlib Matrix.diagonal and evaluates the input matrix at the same row and column index.",
+      "hypotheses": "The basis is the same orthonormal basis used to represent the input and to define the off-diagonal coefficients. The input is positive semidefinite with trace one.",
+      "nonvacuity": "The pure qubit state whose four entries are all 1/2 is dephased to diag(1/2, 1/2), which exhibits the removal of nonzero off-diagonal entries.",
+      "quantifiers": "For each density matrix, the diagonal construction uses every basis index in Fin n. It keeps the same dimension as the input matrix.",
+      "scope_and_credit": "The diagonal matrix is denoted ρdiag in the paragraph after Eq. (13) and diag(ρ) in the discussion preceding Eq. (20).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For diagonal states and dimension one, the off-diagonal sum is zero. In a qubit the two off-diagonal entries both contribute their magnitudes.",
+      "clause": "off-diagonal-l1",
+      "conclusion": "The sum is the upper bound in the inequality. It counts each ordered off-diagonal entry once, with no normalization factor.",
+      "definitions": "The condition i ≠ j selects distinct indices, and the complex norm of ρ i j is its absolute value. Diagonal terms contribute zero.",
+      "dependencies": "Mathlib finite sums and the complex norm implement the two index sums and the magnitude of each matrix coefficient.",
+      "hypotheses": "The sum itself is defined for all complex matrices on Fin n. In the target it is evaluated on the positive semidefinite unit-trace input.",
+      "nonvacuity": "The pure qubit with every matrix entry equal to 1/2 has off-diagonal sum equal to one because its two off-diagonal entries each contribute 1/2.",
+      "quantifiers": "The two finite sums independently enumerate all basis indices. Consequently the pair (i,j) and its reverse both occur when i and j differ.",
+      "scope_and_credit": "This is the entrywise ℓ₁ coherence in Eq. (3b), Section II.A, page 2. The same paper gives a distinct trace-distance measure in Eq. (3a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal input is unchanged by dephasing, giving an entropy difference of zero. Singular inputs are covered by zero spectral contributions.",
+      "clause": "relative-entropy-coherence",
+      "conclusion": "The difference measures entropy gained under complete dephasing and is the left operand of the frozen Lean inequality.",
+      "definitions": "Relative entropy of coherence is the base-two entropy of the diagonal state minus the base-two entropy of the input state. This is the evaluated minimization in Eq. (13).",
+      "dependencies": "The definition composes ranaVonNeumann2 with Matrix.diagonal and subtracts the same entropy evaluated at the input matrix.",
+      "hypotheses": "Both entropy inputs are density matrices. Positivity of the diagonal state follows from the nonnegative diagonal entries of the positive semidefinite input, and the trace is preserved.",
+      "nonvacuity": "The pure qubit with all entries equal to 1/2 has entropy zero before dephasing and one bit after dephasing.",
+      "quantifiers": "The entropy difference is used for each state in each positive finite dimension in the fixed basis.",
+      "scope_and_credit": "Section III, Eq. (13) and its next paragraph give the source definition and attribute the analytic evaluation of the minimization to Ref. [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is non-strict and includes equality for diagonal states and the one-dimensional state. Empty dimension has no trace-one state.",
+      "clause": "conjecture-7-direction",
+      "conclusion": "Writing C_r(ρ) ≤ C_{ℓ₁}(ρ) reverses the written operand order and swaps the comparison symbol, expressing the same upper bound as the original.",
+      "definitions": "The left Lean operand is the entropy difference C_r and the right Lean operand is the ordered off-diagonal magnitude sum C_{ℓ₁}.",
+      "dependencies": "The proposition uses the state and two coherence definitions. Relative entropy of coherence uses the local base-two entropy definition, and all four helpers are built from Mathlib. The pinned upstream theorem is used in the solution file.",
+      "hypotheses": "Positive semidefiniteness and trace one are the only hypotheses on the input. The statement includes arbitrary finite-dimensional mixed states.",
+      "nonvacuity": "A coherent pure qubit with every matrix entry equal to 1/2 gives one on each side. Diagonal states give additional admissible inputs in every positive finite dimension.",
+      "quantifiers": "The proposition is universal in the dimension and state. The implication restricts only the matrix to the density-matrix condition.",
+      "scope_and_credit": "Rana, Parashar and Lewenstein present this as Conjecture 7. Proposition 5 covers pure states and Proposition 6 gives the dimension factor. TrureTuring supplies the full proof at the fixed declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2224915c7cdfde1f9fc32107115fd8eaa3f382aec4eafb9de46424da0218ed2",
+  "repository": "lean4human/L4H-20261209-165630-9DA0-RanaParasharLewensteinConjecture7",
+  "reviewer_operation": "site-review-hFV9rNJCaHWZL2Kg8w3EcPNYmZgmrgkgst4CDghElRo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposal anchors the full finite-dimensional density-matrix premise, the zero-eigenvalue convention, diagonal dephasing, base-two spectral entropy, the ordered off-diagonal sum, the resulting relative entropy of coherence, and the universal inequality. These are all the mathematical clauses needed for Conjecture 7 and its definitions in the frozen original statement and assumptions. The trace-one condition resolves the empty Lean dimension. The paper separately proves a pure-state result and a dimension-dependent bound, while the fixed TrureTuring declaration supplies the unrestricted finite-dimensional comparison.",
+  "source_digest": "09e8aba85db2fce87950f3f6efc4290df873a402c2be52b5f1e3df3aee8d585a",
+  "target_id": "proposition"
+}
